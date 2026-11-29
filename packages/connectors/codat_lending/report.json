@@ -1,0 +1,980 @@
+{
+  "summary": {
+    "id": "codat_lending",
+    "spec_source": "https://raw.githubusercontent.com/codatio/oas/main/json/Codat-Lending.json",
+    "spec_version": "3.1.0",
+    "generator_version": "1.1.2",
+    "spec_content_hash": "db345b7aeec6465db061fdfd18a935e59fe96fdfff8110fb351fc19b8fc58fd6",
+    "error": null,
+    "total_operations": 155,
+    "generated": 155,
+    "soft_dropped": 0,
+    "deprecated": 0,
+    "coverage_warning": false,
+    "default_base_url": "https://api.codat.io"
+  },
+  "generated_actions": [
+    {
+      "name": "list_companies",
+      "method": "GET",
+      "path": "/companies",
+      "auth": true
+    },
+    {
+      "name": "create_company",
+      "method": "POST",
+      "path": "/companies",
+      "auth": true
+    },
+    {
+      "name": "replace_company",
+      "method": "PUT",
+      "path": "/companies/{companyId}",
+      "auth": true
+    },
+    {
+      "name": "update_company",
+      "method": "PATCH",
+      "path": "/companies/{companyId}",
+      "auth": true
+    },
+    {
+      "name": "delete_company",
+      "method": "DELETE",
+      "path": "/companies/{companyId}",
+      "auth": true
+    },
+    {
+      "name": "get_company",
+      "method": "GET",
+      "path": "/companies/{companyId}",
+      "auth": true
+    },
+    {
+      "name": "list_connections",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections",
+      "auth": true
+    },
+    {
+      "name": "create_connection",
+      "method": "POST",
+      "path": "/companies/{companyId}/connections",
+      "auth": true
+    },
+    {
+      "name": "get_connection",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}",
+      "auth": true
+    },
+    {
+      "name": "delete_connection",
+      "method": "DELETE",
+      "path": "/companies/{companyId}/connections/{connectionId}",
+      "auth": true
+    },
+    {
+      "name": "unlink_connection",
+      "method": "PATCH",
+      "path": "/companies/{companyId}/connections/{connectionId}",
+      "auth": true
+    },
+    {
+      "name": "refresh_all_data_types",
+      "method": "POST",
+      "path": "/companies/{companyId}/data/all",
+      "auth": true
+    },
+    {
+      "name": "get_data_status",
+      "method": "GET",
+      "path": "/companies/{companyId}/dataStatus",
+      "auth": true
+    },
+    {
+      "name": "refresh_data_type",
+      "method": "POST",
+      "path": "/companies/{companyId}/data/queue/{dataType}",
+      "auth": true
+    },
+    {
+      "name": "list_pull_operations",
+      "method": "GET",
+      "path": "/companies/{companyId}/data/history",
+      "auth": true
+    },
+    {
+      "name": "get_pull_operation",
+      "method": "GET",
+      "path": "/companies/{companyId}/data/history/{datasetId}",
+      "auth": true
+    },
+    {
+      "name": "get_data_integrity_status",
+      "method": "GET",
+      "path": "/data/companies/{companyId}/assess/dataTypes/{dataType}/dataIntegrity/status",
+      "auth": true
+    },
+    {
+      "name": "get_data_integrity_summaries",
+      "method": "GET",
+      "path": "/data/companies/{companyId}/assess/dataTypes/{dataType}/dataIntegrity/summaries",
+      "auth": true
+    },
+    {
+      "name": "list_data_integrity_details",
+      "method": "GET",
+      "path": "/data/companies/{companyId}/assess/dataTypes/{dataType}/dataIntegrity/details",
+      "auth": true
+    },
+    {
+      "name": "get_categorized_profit_and_loss_statement",
+      "method": "GET",
+      "path": "/companies/{companyId}/reports/enhancedProfitAndLoss/accounts",
+      "auth": true
+    },
+    {
+      "name": "get_categorized_balance_sheet_statement",
+      "method": "GET",
+      "path": "/companies/{companyId}/reports/enhancedBalanceSheet/accounts",
+      "auth": true
+    },
+    {
+      "name": "list_reconciled_invoices",
+      "method": "GET",
+      "path": "/companies/{companyId}/reports/enhancedInvoices",
+      "auth": true
+    },
+    {
+      "name": "generate_loan_transactions",
+      "method": "POST",
+      "path": "/companies/{companyId}/reports/liabilities/loans/transactions",
+      "auth": true
+    },
+    {
+      "name": "list_loan_transactions",
+      "method": "GET",
+      "path": "/companies/{companyId}/reports/liabilities/loans/transactions",
+      "auth": true
+    },
+    {
+      "name": "generate_loan_summary",
+      "method": "POST",
+      "path": "/companies/{companyId}/reports/liabilities/loans",
+      "auth": true
+    },
+    {
+      "name": "get_loan_summary",
+      "method": "GET",
+      "path": "/companies/{companyId}/reports/liabilities/loans",
+      "auth": true
+    },
+    {
+      "name": "get_commerce_revenue_metrics",
+      "method": "GET",
+      "path": "/data/companies/{companyId}/connections/{connectionId}/assess/commerceMetrics/revenue",
+      "auth": true
+    },
+    {
+      "name": "get_commerce_orders_report",
+      "method": "GET",
+      "path": "/data/companies/{companyId}/connections/{connectionId}/assess/commerceMetrics/orders",
+      "auth": true
+    },
+    {
+      "name": "get_commerce_refunds_report",
+      "method": "GET",
+      "path": "/data/companies/{companyId}/connections/{connectionId}/assess/commerceMetrics/refunds",
+      "auth": true
+    },
+    {
+      "name": "get_commerce_customer_retention_metrics",
+      "method": "GET",
+      "path": "/data/companies/{companyId}/connections/{connectionId}/assess/commerceMetrics/customerRetention",
+      "auth": true
+    },
+    {
+      "name": "get_commerce_lifetime_value_metrics",
+      "method": "GET",
+      "path": "/data/companies/{companyId}/connections/{connectionId}/assess/commerceMetrics/lifetimeValue",
+      "auth": true
+    },
+    {
+      "name": "generate_excel_report",
+      "method": "POST",
+      "path": "/data/companies/{companyId}/assess/excel",
+      "auth": true
+    },
+    {
+      "name": "get_excel_report_generation_status",
+      "method": "GET",
+      "path": "/data/companies/{companyId}/assess/excel",
+      "auth": true
+    },
+    {
+      "name": "download_excel_report",
+      "method": "GET",
+      "path": "/data/companies/{companyId}/assess/excel/download",
+      "auth": true
+    },
+    {
+      "name": "list_accounting_account_transactions",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/accountTransactions",
+      "auth": true
+    },
+    {
+      "name": "get_accounting_account_transaction",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/accountTransactions/{accountTransactionId}",
+      "auth": true
+    },
+    {
+      "name": "list_accounting_accounts",
+      "method": "GET",
+      "path": "/companies/{companyId}/data/accounts",
+      "auth": true
+    },
+    {
+      "name": "get_accounting_account",
+      "method": "GET",
+      "path": "/companies/{companyId}/data/accounts/{accountId}",
+      "auth": true
+    },
+    {
+      "name": "list_accounting_bill_credit_notes",
+      "method": "GET",
+      "path": "/companies/{companyId}/data/billCreditNotes",
+      "auth": true
+    },
+    {
+      "name": "get_accounting_bill_credit_note",
+      "method": "GET",
+      "path": "/companies/{companyId}/data/billCreditNotes/{billCreditNoteId}",
+      "auth": true
+    },
+    {
+      "name": "list_accounting_bill_payments",
+      "method": "GET",
+      "path": "/companies/{companyId}/data/billPayments",
+      "auth": true
+    },
+    {
+      "name": "get_accounting_bill_payment",
+      "method": "GET",
+      "path": "/companies/{companyId}/data/billPayments/{billPaymentId}",
+      "auth": true
+    },
+    {
+      "name": "list_accounting_bills",
+      "method": "GET",
+      "path": "/companies/{companyId}/data/bills",
+      "auth": true
+    },
+    {
+      "name": "get_accounting_bill",
+      "method": "GET",
+      "path": "/companies/{companyId}/data/bills/{billId}",
+      "auth": true
+    },
+    {
+      "name": "list_accounting_bill_attachments",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/bills/{billId}/attachments",
+      "auth": true
+    },
+    {
+      "name": "get_accounting_bill_attachment",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/bills/{billId}/attachments/{attachmentId}",
+      "auth": true
+    },
+    {
+      "name": "download_accounting_bill_attachment",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/bills/{billId}/attachments/{attachmentId}/download",
+      "auth": true
+    },
+    {
+      "name": "list_accounting_credit_notes",
+      "method": "GET",
+      "path": "/companies/{companyId}/data/creditNotes",
+      "auth": true
+    },
+    {
+      "name": "get_accounting_credit_note",
+      "method": "GET",
+      "path": "/companies/{companyId}/data/creditNotes/{creditNoteId}",
+      "auth": true
+    },
+    {
+      "name": "list_accounting_customers",
+      "method": "GET",
+      "path": "/companies/{companyId}/data/customers",
+      "auth": true
+    },
+    {
+      "name": "get_accounting_customer",
+      "method": "GET",
+      "path": "/companies/{companyId}/data/customers/{customerId}",
+      "auth": true
+    },
+    {
+      "name": "list_accounting_customer_attachments",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/customers/{customerId}/attachments",
+      "auth": true
+    },
+    {
+      "name": "get_accounting_customer_attachment",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/customers/{customerId}/attachments/{attachmentId}",
+      "auth": true
+    },
+    {
+      "name": "download_accounting_customer_attachment",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/customers/{customerId}/attachments/{attachmentId}/download",
+      "auth": true
+    },
+    {
+      "name": "list_accounting_direct_costs",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/directCosts",
+      "auth": true
+    },
+    {
+      "name": "get_accounting_direct_cost",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/directCosts/{directCostId}",
+      "auth": true
+    },
+    {
+      "name": "get_accounting_direct_cost_attachment",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/directCosts/{directCostId}/attachments/{attachmentId}",
+      "auth": true
+    },
+    {
+      "name": "download_accounting_direct_cost_attachment",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/directCosts/{directCostId}/attachments/{attachmentId}/download",
+      "auth": true
+    },
+    {
+      "name": "list_accounting_direct_cost_attachments",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/directCosts/{directCostId}/attachments",
+      "auth": true
+    },
+    {
+      "name": "list_accounting_direct_incomes",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/directIncomes",
+      "auth": true
+    },
+    {
+      "name": "get_accounting_direct_income",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/directIncomes/{directIncomeId}",
+      "auth": true
+    },
+    {
+      "name": "get_accounting_direct_income_attachment",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/directIncomes/{directIncomeId}/attachments/{attachmentId}",
+      "auth": true
+    },
+    {
+      "name": "download_accounting_direct_income_attachment",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/directIncomes/{directIncomeId}/attachments/{attachmentId}/download",
+      "auth": true
+    },
+    {
+      "name": "list_accounting_direct_income_attachments",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/directIncomes/{directIncomeId}/attachments",
+      "auth": true
+    },
+    {
+      "name": "get_accounting_profile",
+      "method": "GET",
+      "path": "/companies/{companyId}/data/info",
+      "auth": true
+    },
+    {
+      "name": "list_accounting_invoices",
+      "method": "GET",
+      "path": "/companies/{companyId}/data/invoices",
+      "auth": true
+    },
+    {
+      "name": "get_accounting_invoice",
+      "method": "GET",
+      "path": "/companies/{companyId}/data/invoices/{invoiceId}",
+      "auth": true
+    },
+    {
+      "name": "download_accounting_invoice_pdf",
+      "method": "GET",
+      "path": "/companies/{companyId}/data/invoices/{invoiceId}/pdf",
+      "auth": true
+    },
+    {
+      "name": "list_accounting_invoice_attachments",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/invoices/{invoiceId}/attachments",
+      "auth": true
+    },
+    {
+      "name": "get_accounting_invoice_attachment",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/invoices/{invoiceId}/attachments/{attachmentId}",
+      "auth": true
+    },
+    {
+      "name": "download_accounting_invoice_attachment",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/invoices/{invoiceId}/attachments/{attachmentId}/download",
+      "auth": true
+    },
+    {
+      "name": "list_accounting_journal_entries",
+      "method": "GET",
+      "path": "/companies/{companyId}/data/journalEntries",
+      "auth": true
+    },
+    {
+      "name": "get_accounting_journal_entry",
+      "method": "GET",
+      "path": "/companies/{companyId}/data/journalEntries/{journalEntryId}",
+      "auth": true
+    },
+    {
+      "name": "list_accounting_journals",
+      "method": "GET",
+      "path": "/companies/{companyId}/data/journals",
+      "auth": true
+    },
+    {
+      "name": "get_accounting_journal",
+      "method": "GET",
+      "path": "/companies/{companyId}/data/journals/{journalId}",
+      "auth": true
+    },
+    {
+      "name": "list_accounting_payments",
+      "method": "GET",
+      "path": "/companies/{companyId}/data/payments",
+      "auth": true
+    },
+    {
+      "name": "get_accounting_payment",
+      "method": "GET",
+      "path": "/companies/{companyId}/data/payments/{paymentId}",
+      "auth": true
+    },
+    {
+      "name": "list_accounting_suppliers",
+      "method": "GET",
+      "path": "/companies/{companyId}/data/suppliers",
+      "auth": true
+    },
+    {
+      "name": "get_accounting_supplier",
+      "method": "GET",
+      "path": "/companies/{companyId}/data/suppliers/{supplierId}",
+      "auth": true
+    },
+    {
+      "name": "list_accounting_supplier_attachments",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/suppliers/{supplierId}/attachments",
+      "auth": true
+    },
+    {
+      "name": "get_accounting_supplier_attachment",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/suppliers/{supplierId}/attachments/{attachmentId}",
+      "auth": true
+    },
+    {
+      "name": "download_accounting_supplier_attachment",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/suppliers/{supplierId}/attachments/{attachmentId}/download",
+      "auth": true
+    },
+    {
+      "name": "list_accounting_transfers",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/transfers",
+      "auth": true
+    },
+    {
+      "name": "get_accounting_transfer",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/transfers/{transferId}",
+      "auth": true
+    },
+    {
+      "name": "list_accounting_bank_accounts",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/bankAccounts",
+      "auth": true
+    },
+    {
+      "name": "get_accounting_bank_account",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/bankAccounts/{accountId}",
+      "auth": true
+    },
+    {
+      "name": "list_accounting_bank_account_transactions",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/bankAccounts/{accountId}/bankTransactions",
+      "auth": true
+    },
+    {
+      "name": "is_aged_debtors_report_available",
+      "method": "GET",
+      "path": "/companies/{companyId}/reports/agedDebtor/available",
+      "auth": true
+    },
+    {
+      "name": "get_accounting_aged_debtors_report",
+      "method": "GET",
+      "path": "/companies/{companyId}/reports/agedDebtor",
+      "auth": true
+    },
+    {
+      "name": "is_aged_creditors_report_available",
+      "method": "GET",
+      "path": "/companies/{companyId}/reports/agedCreditor/available",
+      "auth": true
+    },
+    {
+      "name": "get_accounting_aged_creditors_report",
+      "method": "GET",
+      "path": "/companies/{companyId}/reports/agedCreditor",
+      "auth": true
+    },
+    {
+      "name": "get_accounting_balance_sheet",
+      "method": "GET",
+      "path": "/companies/{companyId}/data/financials/balanceSheet",
+      "auth": true
+    },
+    {
+      "name": "get_accounting_profit_and_loss",
+      "method": "GET",
+      "path": "/companies/{companyId}/data/financials/profitAndLoss",
+      "auth": true
+    },
+    {
+      "name": "get_accounting_cash_flow_statement",
+      "method": "GET",
+      "path": "/companies/{companyId}/data/financials/cashFlowStatement",
+      "auth": true
+    },
+    {
+      "name": "list_banking_account_balances",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/banking-accountBalances",
+      "auth": true
+    },
+    {
+      "name": "list_banking_accounts",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/banking-accounts",
+      "auth": true
+    },
+    {
+      "name": "get_banking_account",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/banking-accounts/{accountId}",
+      "auth": true
+    },
+    {
+      "name": "list_banking_transactions",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/banking-transactions",
+      "auth": true
+    },
+    {
+      "name": "get_banking_transaction",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/banking-transactions/{transactionId}",
+      "auth": true
+    },
+    {
+      "name": "list_banking_transaction_categories",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/banking-transactionCategories",
+      "auth": true
+    },
+    {
+      "name": "get_banking_transaction_category",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/banking-transactionCategories/{transactionCategoryId}",
+      "auth": true
+    },
+    {
+      "name": "list_commerce_customers",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/commerce-customers",
+      "auth": true
+    },
+    {
+      "name": "get_commerce_customer",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/commerce-customers/{customerId}",
+      "auth": true
+    },
+    {
+      "name": "list_commerce_disputes",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/commerce-disputes",
+      "auth": true
+    },
+    {
+      "name": "get_commerce_dispute",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/commerce-disputes/{disputeId}",
+      "auth": true
+    },
+    {
+      "name": "get_commerce_profile",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/commerce-info",
+      "auth": true
+    },
+    {
+      "name": "list_commerce_locations",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/commerce-locations",
+      "auth": true
+    },
+    {
+      "name": "get_commerce_location",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/commerce-locations/{locationId}",
+      "auth": true
+    },
+    {
+      "name": "list_commerce_orders",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/commerce-orders",
+      "auth": true
+    },
+    {
+      "name": "get_commerce_order",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/commerce-orders/{orderId}",
+      "auth": true
+    },
+    {
+      "name": "list_commerce_payment_methods",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/commerce-paymentMethods",
+      "auth": true
+    },
+    {
+      "name": "get_commerce_payment_method",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/commerce-paymentMethods/{paymentMethodId}",
+      "auth": true
+    },
+    {
+      "name": "list_commerce_payments",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/commerce-payments",
+      "auth": true
+    },
+    {
+      "name": "get_commerce_payment",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/commerce-payments/{paymentId}",
+      "auth": true
+    },
+    {
+      "name": "list_commerce_product_categories",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/commerce-productCategories",
+      "auth": true
+    },
+    {
+      "name": "get_commerce_product_category",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/commerce-productCategories/{productId}",
+      "auth": true
+    },
+    {
+      "name": "list_commerce_products",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/commerce-products",
+      "auth": true
+    },
+    {
+      "name": "get_commerce_product",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/commerce-products/{productId}",
+      "auth": true
+    },
+    {
+      "name": "list_commerce_transactions",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/commerce-transactions",
+      "auth": true
+    },
+    {
+      "name": "get_commerce_transaction",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/data/commerce-transactions/{transactionId}",
+      "auth": true
+    },
+    {
+      "name": "list_files",
+      "method": "GET",
+      "path": "/companies/{companyId}/files",
+      "auth": true
+    },
+    {
+      "name": "download_files",
+      "method": "GET",
+      "path": "/companies/{companyId}/files/download",
+      "auth": true
+    },
+    {
+      "name": "upload_files",
+      "method": "POST",
+      "path": "/companies/{companyId}/connections/{connectionId}/files",
+      "auth": true
+    },
+    {
+      "name": "get_create_update_bank_accounts_model",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/options/bankAccounts",
+      "auth": true
+    },
+    {
+      "name": "create_bank_account",
+      "method": "POST",
+      "path": "/companies/{companyId}/connections/{connectionId}/push/bankAccounts",
+      "auth": true
+    },
+    {
+      "name": "get_create_chart_of_accounts_model",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/options/chartOfAccounts",
+      "auth": true
+    },
+    {
+      "name": "create_account",
+      "method": "POST",
+      "path": "/companies/{companyId}/connections/{connectionId}/push/accounts",
+      "auth": true
+    },
+    {
+      "name": "create_source_account",
+      "method": "POST",
+      "path": "/companies/{companyId}/connections/{connectionId}/connectionInfo/bankFeedAccounts",
+      "auth": true
+    },
+    {
+      "name": "get_bank_account_mapping",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/bankFeedAccounts/mapping",
+      "auth": true
+    },
+    {
+      "name": "create_bank_account_mapping",
+      "method": "POST",
+      "path": "/companies/{companyId}/connections/{connectionId}/bankFeedAccounts/mapping",
+      "auth": true
+    },
+    {
+      "name": "get_create_update_suppliers_model",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/options/suppliers",
+      "auth": true
+    },
+    {
+      "name": "create_supplier",
+      "method": "POST",
+      "path": "/companies/{companyId}/connections/{connectionId}/push/suppliers",
+      "auth": true
+    },
+    {
+      "name": "get_create_transfers_model",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/options/transfers",
+      "auth": true
+    },
+    {
+      "name": "create_transfer",
+      "method": "POST",
+      "path": "/companies/{companyId}/connections/{connectionId}/push/transfers",
+      "auth": true
+    },
+    {
+      "name": "get_create_bank_transactions_model",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/options/bankAccounts/{accountId}/bankTransactions",
+      "auth": true
+    },
+    {
+      "name": "create_bank_transactions",
+      "method": "POST",
+      "path": "/companies/{companyId}/connections/{connectionId}/push/bankAccounts/{accountId}/bankTransactions",
+      "auth": true
+    },
+    {
+      "name": "get_create_direct_costs_model",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/options/directCosts",
+      "auth": true
+    },
+    {
+      "name": "create_direct_cost",
+      "method": "POST",
+      "path": "/companies/{companyId}/connections/{connectionId}/push/directCosts",
+      "auth": true
+    },
+    {
+      "name": "get_create_payment_model",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/options/payments",
+      "auth": true
+    },
+    {
+      "name": "create_payment",
+      "method": "POST",
+      "path": "/companies/{companyId}/connections/{connectionId}/push/payments",
+      "auth": true
+    },
+    {
+      "name": "get_create_operation",
+      "method": "GET",
+      "path": "/companies/{companyId}/push/{pushOperationKey}",
+      "auth": true
+    },
+    {
+      "name": "list_create_operations",
+      "method": "GET",
+      "path": "/companies/{companyId}/push",
+      "auth": true
+    },
+    {
+      "name": "get_bank_statement_upload_configuration",
+      "method": "GET",
+      "path": "/companies/{companyId}/connections/{connectionId}/bankStatements/upload/configuration",
+      "auth": true
+    },
+    {
+      "name": "set_bank_statement_upload_configuration",
+      "method": "POST",
+      "path": "/companies/{companyId}/connections/{connectionId}/bankStatements/upload/configuration",
+      "auth": true
+    },
+    {
+      "name": "start_bank_statement_upload_session",
+      "method": "POST",
+      "path": "/companies/{companyId}/connections/{connectionId}/bankStatements/upload/startSession",
+      "auth": true
+    },
+    {
+      "name": "upload_bank_statement_data",
+      "method": "POST",
+      "path": "/companies/{companyId}/connections/{connectionId}/bankStatements/upload/dataset/{datasetId}/upload",
+      "auth": true
+    },
+    {
+      "name": "end_bank_statement_upload_session",
+      "method": "POST",
+      "path": "/companies/{companyId}/connections/{connectionId}/bankStatements/upload/dataset/{datasetId}/endSession",
+      "auth": true
+    },
+    {
+      "name": "generate_report",
+      "method": "POST",
+      "path": "/companies/{companyId}/reports/{reportType}",
+      "auth": true
+    },
+    {
+      "name": "get_report_status",
+      "method": "GET",
+      "path": "/companies/{companyId}/reports/{reportType}/{reportId}/status",
+      "auth": true
+    },
+    {
+      "name": "get_categorized_bank_statement_transactions",
+      "method": "GET",
+      "path": "/companies/{companyId}/reports/categorizedBankStatement/{reportId}/transactions",
+      "auth": true
+    },
+    {
+      "name": "list_categorized_bank_statement_accounts",
+      "method": "GET",
+      "path": "/companies/{companyId}/reports/categorizedBankStatement/{reportId}/accounts",
+      "auth": true
+    },
+    {
+      "name": "download_categorized_bank_statement_excel",
+      "method": "GET",
+      "path": "/companies/{companyId}/reports/categorizedBankStatement/{reportId}/excel",
+      "auth": true
+    },
+    {
+      "name": "download_credit_model_excel",
+      "method": "GET",
+      "path": "/companies/{companyId}/reports/creditModel/{reportId}/excel",
+      "auth": true
+    },
+    {
+      "name": "list_reports",
+      "method": "GET",
+      "path": "/companies/{companyId}/reports",
+      "auth": true
+    },
+    {
+      "name": "get_financial_summary",
+      "method": "GET",
+      "path": "/companies/{companyId}/reports/creditModel/{reportId}/financialSummary",
+      "auth": true
+    }
+  ],
+  "skipped": [],
+  "auth": {
+    "scheme_name": "auth_header",
+    "provider": "static_token",
+    "tier": "self_managed",
+    "secret_key": "CODAT_LENDING_API_KEY",
+    "secret_keys": [
+      "CODAT_LENDING_API_KEY"
+    ],
+    "yaml": {
+      "provider": "static_token",
+      "secret_key": "CODAT_LENDING_API_KEY",
+      "header_name": "Authorization",
+      "prefix": ""
+    },
+    "notes": []
+  },
+  "notes": [
+    "Not generated, because they are requests the API sends to you, not calls you make: 7 webhook(s)",
+    "Request example(s) that do not match their own schema were not used as tests: create_source_account"
+  ],
+  "gate": {
+    "ok": true,
+    "import_ok": true,
+    "pytest_ok": true,
+    "message": "clean build",
+    "pytest_output": "........................................................................ [ 43%]\n........................................................................ [ 87%]\n.....................                                                    [100%]\n165 passed in 1.95s\n"
+  },
+  "wire": {
+    "ok": true,
+    "wired": true
+  }
+}

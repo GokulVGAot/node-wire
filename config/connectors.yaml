@@ -162,3 +162,15 @@ connectors:
     database: nwdb
     sslmode: disable
     mode: read_only           # read_only | read_write | admin (insert needs read_write)
+  codat_lending:
+    enabled: true
+    exposed_via:
+    - rest
+    - grpc
+    - mcp
+    base_url: https://api.codat.io
+    auth:
+      provider: static_token
+      secret_key: CODAT_LENDING_API_KEY
+      header_name: Authorization
+      prefix: ''
